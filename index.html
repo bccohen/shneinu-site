@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="שנינו">
 <meta property="og:url" content="https://shneinu.com/">
 <meta property="og:title" content="שנינו: לחזק את הזוגיות, שאלה אחת ביום">
-<meta property="og:description" content="כל יום אותה שאלה לשניכם, והתשובה של השני נפתחת רק אחרי שעניתם. לאייפון ולאנדרואיד, בחינם בפיילוט.">
+<meta property="og:description" content="כל יום אותה שאלה לשניכם, והתשובה של השני נפתחת רק אחרי שעניתם. לאייפון ולאנדרואיד. השאלה היומית בחינם, תמיד.">
 <meta property="og:image" content="https://shneinu.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -69,7 +69,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": { "@type": "Answer", "text": "בפיילוט הכול פתוח בחינם, בלי הרשמה. גם אחרי ההשקה השאלה היומית תישאר בחינם, ומנוי אחד יספיק לשניכם." } },
+        { "@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": { "@type": "Answer", "text": "השאלה היומית, הרצף, העץ, חבילת המילואים ושאלות החגים בחינם, תמיד. שנינו פלוס פותח את כל השאר: ₪59.90 בתשלום אחד, לתמיד, או ₪14.90 לחודש אחרי 7 ימים ראשונים בחינם. קנייה אחת מספיקה לשניכם, גם אם אחד מכם באנדרואיד. כרגע קונים באייפון בלבד." } },
         { "@type": "Question", "name": "צריך ששנינו נוריד?", "acceptedAnswer": { "@type": "Answer", "text": "כן, כל אחד בטלפון שלו. אפשר להתחיל לבד: עונים על השאלה של היום ושולחים לבן או בת הזוג קישור הזמנה מהאפליקציה. אייפון ואנדרואיד מתחברים זה לזה." } },
         { "@type": "Question", "name": "מי רואה את התשובות שלנו?", "acceptedAnswer": { "@type": "Answer", "text": "רק שניכם. התשובה של בן או בת הזוג נעולה עד שעניתם על אותה שאלה, וזה נאכף בשרת ולא רק במסך. אין פרסומות ואין כלי מעקב." } },
         { "@type": "Question", "name": "מתאים גם לזוגות חד־מיניים?", "acceptedAnswer": { "@type": "Answer", "text": "כן. כל אחד בוחר אם לפנות אליו בלשון זכר או נקבה, וכל שאלה נכתבה בשתיהן." } },
@@ -205,6 +205,37 @@
   .note { margin: 20px 0 0; color: var(--muted); font-size: 16px; display: flex; align-items: center; gap: 10px; }
   .note .seed { color: var(--red); }
 
+  /* ------------------------------------------------------------ plus */
+  /* The crown marks Plus (wine; pink at night, as in the app). The offer is the
+     app's wine block, with its darker inset for the monthly plan. */
+  .plus { padding-top: 0; }
+  .plus .wrap { display: grid; gap: 28px; }
+  @media (min-width: 920px) { .plus .wrap { grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; } }
+  .plus h2 { display: flex; align-items: center; gap: 12px; }
+  .plus h2 svg { width: .8em; height: .7em; flex: none; color: var(--wine); }
+  @media (prefers-color-scheme: dark) { .plus h2 svg { color: #F7B3C2; } }
+  .has { display: grid; gap: 12px; margin-top: 28px; max-width: 560px; }
+  .has > div { background: var(--surface); border-radius: 24px; padding: 18px 22px 20px; box-shadow: var(--shadow); }
+  .has > .more { background: var(--blush); box-shadow: none; }
+  .has h3 { font: 600 20px/1.3 var(--display); margin: 0 0 10px; }
+  .has ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 17px; line-height: 1.45; }
+  .has li { display: flex; gap: 10px; }
+  .has .nb { white-space: nowrap; }
+  .has .seed { color: var(--red); margin-top: 6px; }
+  .has .chips { display: flex; margin: 0; gap: 6px 18px; color: var(--ink); }
+  .has .chips li { gap: 8px; }
+  .has .chips .seed { margin-top: 0; }
+  .offer { background: var(--wine); color: #FFFFFF; border-radius: 32px; padding: clamp(24px, 4vw, 40px); display: grid; justify-items: start; width: 100%; max-width: 560px; }
+  .offer .sticker { margin: 0 0 22px; padding: 7px 18px 7px 14px; background: #FFE4E9; color: #2A0E15; box-shadow: 0 4px 0 #2E0913; }
+  .offer .sticker svg { width: 24px; height: 22px; flex: none; }
+  .offer .price { margin: 0; font: 700 clamp(54px, 17vw, 84px)/1 var(--display); letter-spacing: -.01em; }
+  .offer .terms { margin: 10px 0 0; font-size: 18px; line-height: 1.5; color: #FFE4E9; }
+  .monthly { width: 100%; margin: 24px 0 0; background: #47101F; border-radius: 22px; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: baseline; font-size: 15px; line-height: 1.5; color: #FFE4E9; }
+  .monthly b { font: 600 18px/1.35 var(--display); color: #FFFFFF; }
+  .monthly span { grid-column: 1 / -1; text-wrap: balance; }
+  .offer .btn { width: 100%; margin-top: 16px; }
+  .offer .fine { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: #FFE4E9; text-wrap: balance; }
+
   /* ------------------------------------------------------------ get it */
   .get { background: var(--red); color: var(--on-red); }
   .get .wrap { max-width: 760px; text-align: center; display: grid; justify-items: center; gap: 0; }
@@ -272,7 +303,7 @@
       </div>
       <ul class="chips" aria-label="בקצרה">
         <li class="pilot-only"><span class="seed" aria-hidden="true"></span>פיילוט פתוח</li>
-        <li><span class="seed" aria-hidden="true"></span>בחינם</li>
+        <li><span class="seed" aria-hidden="true"></span>השאלה היומית בחינם, תמיד</li>
         <li class="pilot-only"><span class="seed" aria-hidden="true"></span>בלי הרשמה</li>
       </ul>
     </div>
@@ -352,6 +383,43 @@
   </div>
 </section>
 
+<section class="plus" id="plus">
+  <div class="wrap">
+    <div>
+      <h2><svg viewBox="34 1 32 28" aria-hidden="true"><path d="M39 28 L35 6 L44 14 L50 2 L56 14 L65 6 L61 28 Z" fill="currentColor"/></svg>שנינו פלוס</h2>
+      <p class="lead">השאלה היומית, הרצף והעץ בחינם, תמיד. קנייה אחת פותחת את כל השאר, לשניכם.</p>
+      <div class="has">
+        <div>
+          <h3>בחינם, תמיד</h3>
+          <ul class="chips">
+            <li><span class="seed" aria-hidden="true"></span>השאלה היומית</li>
+            <li><span class="seed" aria-hidden="true"></span>הרצף</li>
+            <li><span class="seed" aria-hidden="true"></span>העץ</li>
+            <li><span class="seed" aria-hidden="true"></span>חבילת המילואים ושאלות החגים</li>
+          </ul>
+        </div>
+        <div class="more">
+          <h3>עם שנינו פלוס</h3>
+          <ul>
+            <li><span class="seed" aria-hidden="true"></span><span>יותר מ־800 שאלות, <span class="nb">ב־8 חבילות וב־3 משחקים</span></span></li>
+            <li><span class="seed" aria-hidden="true"></span>עד 5 שאלות נוספות ביום</li>
+            <li><span class="seed" aria-hidden="true"></span>שאלות שכותבים בעצמכם</li>
+            <li><span class="seed" aria-hidden="true"></span>כל ההיסטוריה של מה שעניתם</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="offer">
+      <h3 class="sticker"><svg viewBox="0 0 28 26" aria-hidden="true"><ellipse cx="11" cy="13" rx="6" ry="9" transform="rotate(-24 11 13)" fill="#D7263D"/><ellipse cx="17" cy="13" rx="6" ry="9" transform="rotate(24 17 13)" fill="#F59AAE"/></svg>פעם אחת, לשניכם, לתמיד</h3>
+      <p class="price"><bdi dir="ltr">₪59.90</bdi></p>
+      <p class="terms">תשלום אחד ב־App Store, בלי מנוי.</p>
+      <p class="monthly"><b>או חודשי</b><b><bdi dir="ltr">₪14.90</bdi> לחודש</b><span>7 ימים בחינם, ומבטלים מתי שרוצים.</span></p>
+      <a class="btn btn-white" href="https://apps.apple.com/il/app/id6822863523">להורדה מ־App Store</a>
+      <p class="fine">משלמים בתוך האפליקציה. כרגע קונים באייפון בלבד.</p>
+    </div>
+  </div>
+</section>
+
 <section class="get" id="get">
   <div class="wrap">
     <h2>מורידים, שניכם</h2>
@@ -382,7 +450,7 @@
   <div class="wrap">
     <h2>שאלות קצרות</h2>
     <div class="faq">
-      <details><summary>כמה זה עולה?</summary><p><span class="pilot-only">בפיילוט הכול פתוח בחינם, בלי הרשמה. </span>השאלה היומית תמיד בחינם, ומנוי אחד יספיק לשניכם.</p></details>
+      <details><summary>כמה זה עולה?</summary><p>השאלה היומית, הרצף, העץ, חבילת המילואים ושאלות החגים בחינם, תמיד. <a href="#plus">שנינו פלוס</a> פותח את כל השאר: <bdi dir="ltr">₪59.90</bdi> בתשלום אחד, לתמיד, או <bdi dir="ltr">₪14.90</bdi> לחודש אחרי 7 ימים ראשונים בחינם. קנייה אחת מספיקה לשניכם, גם אם אחד מכם באנדרואיד. כרגע קונים באייפון בלבד.</p></details>
       <details><summary>צריך ששנינו נוריד?</summary><p>כן, כל אחד בטלפון שלו. אפשר להתחיל לבד: עונים על השאלה של היום ושולחים לבן או בת הזוג קישור הזמנה מהאפליקציה. אייפון ואנדרואיד מתחברים זה לזה.</p></details>
       <details><summary>מי רואה את התשובות שלנו?</summary><p>רק שניכם. התשובה של בן או בת הזוג נעולה עד שעניתם על אותה שאלה, וזה נאכף בשרת ולא רק במסך. אין פרסומות ואין כלי מעקב. הפרטים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p></details>
       <details><summary>מתאים גם לזוגות חד־מיניים?</summary><p>כן. כל אחד בוחר אם לפנות אליו בלשון זכר או נקבה, וכל שאלה נכתבה בשתיהן.</p></details>
@@ -411,6 +479,7 @@
 // to store buttons, this phone's store first. With one (iPhone first, while
 // Android is still in Google's test), that phone's tab gets its store button
 // and the other keeps its test steps.
+// The App Store link is also written in the Plus section's button (#plus).
 const STORES = { ios: 'https://apps.apple.com/il/app/id6822863523', android: '' };
 
 const ua = navigator.userAgent;
