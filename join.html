@@ -11,6 +11,20 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="שנינו">
+<meta property="og:url" content="https://shneinu.com/join">
+<meta property="og:title" content="הוזמנת לשנינו">
+<meta property="og:description" content="שאלה אחת ביום לשניכם. התשובות נפתחות רק כששניכם עניתם.">
+<meta property="og:image" content="https://shneinu.com/og-invite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="כרטיס הזמנה לשנינו: עץ שחציו פורח, והכיתוב החצי שלך מחכה.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="הוזמנת לשנינו">
+<meta name="twitter:description" content="שאלה אחת ביום לשניכם. התשובות נפתחות רק כששניכם עניתם.">
+<meta name="twitter:image" content="https://shneinu.com/og-invite.png">
 <meta name="theme-color" content="#D7263D">
 <style>
   body { background: var(--red); color: var(--on-red); }
@@ -18,8 +32,29 @@
   .logo { width: 56px; height: 56px; }
   h1 { font: 800 clamp(40px, 11vw, 54px)/1.05 'Noto Sans Hebrew', var(--display); margin: 0; letter-spacing: -.02em; }
   .lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--on-red-soft); }
-  .ticket { background: var(--bg); color: var(--ink); border-radius: 28px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; transform: rotate(-2deg); box-shadow: 0 5px 0 var(--wine); }
+  /* The invitation ticket (Ben's pick, Dec 21): my half is in, your place waits. */
+  .ticket { position: relative; background: var(--bg); color: var(--ink); border-radius: 28px; display: grid; grid-template-columns: 64px 1fr 64px; transform: rotate(-2deg); box-shadow: 0 5px 0 var(--wine); }
+  .ticket::before, .ticket::after { content: ""; position: absolute; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--red); }
+  .ticket::before { inset-inline-start: 53px; }
+  .ticket::after { inset-inline-end: 53px; }
+  .stub { display: grid; justify-items: center; align-content: center; gap: 10px; padding: 18px 4px; font: 700 13px/1.2 var(--body); text-align: center; }
+  .stub.in { color: var(--red-edge); border-inline-end: 2px dotted var(--pink); }
+  .stub.yours { color: var(--muted); border-inline-start: 2px dotted var(--pink); }
+  .seed { width: 30px; height: 40px; border-radius: 50%; transform: rotate(18deg); }
+  .stub.in .seed { background: var(--red); }
+  .stub.yours .seed { border: 2.5px dashed var(--pink); transform: rotate(-18deg); }
+  .ticket-mid { display: grid; justify-items: center; gap: 10px; padding: 18px 8px 20px; text-align: center; }
+  .half { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+  /* The half that's in, filled; the other half, dashed, waits. */
+  .half::before, .half::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+  .half::before { background: var(--blush); clip-path: inset(0 0 0 50%); }
+  .half::after { border: 2.5px dashed var(--pink); clip-path: inset(0 50% 0 0); }
+  .half img { position: relative; width: 104px; height: 104px; }
+  .ticket .code { font-size: 30px; }
+  .ticket h2 { margin: 0; font: 800 26px/1.1 'Noto Sans Hebrew', var(--display); }
+  .ticket h2 em { font-style: normal; color: var(--red); }
   .ticket small { display: block; font-size: 15px; color: var(--muted); }
+  .code-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
   .code { font: 700 38px/1.1 var(--display); letter-spacing: .1em; direction: ltr; unicode-bidi: isolate; }
   .code.none { font: 500 17px/1.4 var(--body); letter-spacing: 0; }
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 22px; border-radius: 999px; font: 600 18px/1.2 var(--display); text-decoration: none; border: 0; cursor: pointer; transition: transform .3s ease, background-color .3s ease; }
@@ -50,13 +85,21 @@
 <body>
 <main>
   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M39 28 L35 6 L44 14 L50 2 L56 14 L65 6 L61 28 Z" fill="#5A1428"/><path d="M50 93 C22 75 5 58 5 38 C5 22 16 12 30 12 C39 12 46 17 50 25 C54 17 61 12 70 12 C84 12 95 22 95 38 C95 58 78 75 50 93 Z" fill="#FFF8F5"/><ellipse cx="44.5" cy="51" rx="7.5" ry="11" transform="rotate(-24 44.5 51)" fill="#D7263D"/><ellipse cx="55.5" cy="51" rx="7.5" ry="11" transform="rotate(24 55.5 51)" fill="#F59AAE"/></svg>
+  <div class="ticket">
+    <div class="stub in"><span class="seed" aria-hidden="true"></span>כבר בפנים</div>
+    <div class="ticket-mid">
+      <div class="half"><img src="art/tree/half.svg" width="104" height="104" alt="העץ שלכם, חציו כבר פורח"></div>
+      <h2>החצי שלך <em>מחכה</em></h2>
+      <div class="code-row">
+        <span><small>הקוד שלכם</small><span class="code" id="code">······</span></span>
+        <button class="btn btn-line" id="copy" type="button">להעתיק</button>
+      </div>
+    </div>
+    <div class="stub yours"><span class="seed" aria-hidden="true"></span>המקום שלך</div>
+  </div>
+
   <h1>הוזמנת לשנינו</h1>
   <p class="lead">כל יום שאלה אחת לשניכם. התשובה של השני נפתחת רק אחרי שעניתם.</p>
-
-  <div class="ticket">
-    <span><small>הקוד שלכם</small><span class="code" id="code">······</span></span>
-    <button class="btn btn-line" id="copy" type="button">להעתיק</button>
-  </div>
 
   <a class="btn btn-ghost" id="open" href="shneinu://">כבר יש לי את שנינו: לפתוח</a>
 
