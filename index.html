@@ -415,6 +415,21 @@ const STORES = { ios: 'https://apps.apple.com/il/app/id6822863523', android: '' 
 
 const ua = navigator.userAgent;
 const phone = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) ? 'ios' : null;
+
+// Partner links, shneinu.com/?via=<name>: count the click (the name, the
+// platform and the day, nothing about who), then send a phone to its store.
+// Without a store for this phone, it stays here.
+const via = new URLSearchParams(location.search).get('via');
+if (via) {
+  const counted = fetch('https://secpsqdadkbidtljpebe.supabase.co/rest/v1/rpc/log_via_click', {
+    method: 'POST',
+    keepalive: true,
+    headers: { apikey: 'sb_publishable_VyPwLwK80Ahivclu8m70pg_BpLTSy8X', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_via: via, p_platform: phone ?? 'other' }),
+  }).catch(() => {});
+  const store = phone && STORES[phone];
+  if (store) Promise.race([counted, new Promise((r) => setTimeout(r, 800))]).then(() => location.replace(store));
+}
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
 
