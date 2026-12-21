@@ -111,14 +111,14 @@
     <ol>
       <li><b>מתקינים את TestFlight</b><span>האפליקציה של אפל לגרסאות לפני החנות.</span><a class="btn btn-line" href="https://apps.apple.com/app/testflight/id899247664">TestFlight ב־App Store</a></li>
       <li><b>מתקינים את שנינו</b><span>מהקישור, באייפון.</span><a class="btn btn-red" href="https://testflight.apple.com/join/8ZF1aGgc">להתקנה באייפון</a></li>
-      <li><b>מדביקים את הקוד</b><span>בפתיחה בוחרים ״קיבלתי קוד״.</span></li>
+      <li><b>מדביקים את הקוד</b><span>' + (code.length === 6 ? 'הקוד מועתק כשלוחצים על הכפתור. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.' : 'בפתיחה בוחרים ״קיבלתי קוד״.') + '</span></li>
     </ol>
   </div>
   <div class="how" id="how-android" role="tabpanel" aria-labelledby="tab-android" hidden>
     <ol>
       <li><b>מצטרפים לקבוצת הבודקים</b><span>עם חשבון Google שבטלפון. זו רק הרשימה ש־Google צריכה.</span><a class="btn btn-line" href="https://groups.google.com/g/shneinu-testers">להצטרף לקבוצה</a></li>
       <li><b>מתקינים מ־Google Play</b><span>״להצטרף לבדיקה״, ואז להתקנה.</span><a class="btn btn-red" href="https://play.google.com/apps/testing/com.shneinu.app">להתקנה באנדרואיד</a></li>
-      <li><b>מדביקים את הקוד</b><span>בפתיחה בוחרים ״קיבלתי קוד״.</span></li>
+      <li><b>מדביקים את הקוד</b><span>' + (code.length === 6 ? 'הקוד מועתק כשלוחצים על הכפתור. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.' : 'בפתיחה בוחרים ״קיבלתי קוד״.') + '</span></li>
     </ol>
   </div>
   <div class="stores" id="stores"></div>
@@ -165,6 +165,15 @@ function showOs(os) {
 for (const o of ['ios', 'android']) $('tab-' + o).addEventListener('click', () => showOs(o));
 if (phone) showOs(phone);
 
+// A store install drops the link, so the store button also copies the code:
+// after installing, "קיבלתי קוד" → "הדבקת קוד" fills it in.
+function copyOnTap(a) {
+  if (code.length !== 6) return;
+  a.addEventListener('click', () => {
+    navigator.clipboard?.writeText(code).catch(() => {});
+  });
+}
+
 if (STORES.ios || STORES.android) {
   const label = { ios: 'להורדה מ־App Store', android: 'להורדה מ־Google Play' };
   if (STORES.ios && STORES.android) {
@@ -175,15 +184,17 @@ if (STORES.ios || STORES.android) {
       a.className = 'btn btn-white';
       a.href = STORES[store];
       a.textContent = label[store];
+      copyOnTap(a);
       $('stores').append(a);
     }
   } else {
     for (const store of ['ios', 'android']) {
       if (!STORES[store]) continue;
-      $('how-' + store).innerHTML = '<ol><li><b>מורידים את שנינו</b><span>בחינם, מהחנות.</span><a class="btn btn-red"></a></li><li><b>מדביקים את הקוד</b><span>בפתיחה בוחרים ״קיבלתי קוד״.</span></li></ol>';
+      $('how-' + store).innerHTML = '<ol><li><b>מורידים את שנינו</b><span>בחינם, מהחנות.</span><a class="btn btn-red"></a></li><li><b>מדביקים את הקוד</b><span>' + (code.length === 6 ? 'הקוד מועתק כשלוחצים על הכפתור. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.' : 'בפתיחה בוחרים ״קיבלתי קוד״.') + '</span></li></ol>';
       const a = $('how-' + store).querySelector('a');
       a.href = STORES[store];
       a.textContent = label[store];
+      copyOnTap(a);
     }
   }
 }
