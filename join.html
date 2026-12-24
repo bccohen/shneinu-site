@@ -109,16 +109,15 @@
   </div>
   <div class="how" id="how-ios" role="tabpanel" aria-labelledby="tab-ios">
     <ol>
-      <li><b>מתקינים את TestFlight</b><span>האפליקציה של אפל לגרסאות לפני החנות.</span><a class="btn btn-line" href="https://apps.apple.com/app/testflight/id899247664">TestFlight ב־App Store</a></li>
-      <li><b>מתקינים את שנינו</b><span>מהקישור, באייפון.</span><a class="btn btn-red" href="https://testflight.apple.com/join/8ZF1aGgc">להתקנה באייפון</a></li>
-      <li><b>מדביקים את הקוד</b><span>' + (code.length === 6 ? 'הקוד מועתק כשלוחצים על הכפתור. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.' : 'בפתיחה בוחרים ״קיבלתי קוד״.') + '</span></li>
+      <li><b>מורידים את שנינו</b><span>בחינם, מהחנות.</span><a class="btn btn-red" href="https://apps.apple.com/il/app/id6822863523">להורדה מ־App Store</a></li>
+      <li><b>מדביקים את הקוד</b><span>מעתיקים את הקוד שלמעלה. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.</span></li>
     </ol>
   </div>
   <div class="how" id="how-android" role="tabpanel" aria-labelledby="tab-android" hidden>
     <ol>
       <li><b>מצטרפים לקבוצת הבודקים</b><span>עם חשבון Google שבטלפון. זו רק הרשימה ש־Google צריכה. אם כתוב שאין הרשאה, זה בסדר: לוחצים למעלה על ״הצטרפות לקבוצה״ (Join group) ומאשרים.</span><a class="btn btn-line" href="https://groups.google.com/g/shneinu-testers">להצטרף לקבוצה</a></li>
       <li><b>מתקינים מ־Google Play</b><span>״להצטרף לבדיקה״, ואז להתקנה.</span><a class="btn btn-red" href="https://play.google.com/apps/testing/com.shneinu.app">להתקנה באנדרואיד</a></li>
-      <li><b>מדביקים את הקוד</b><span>' + (code.length === 6 ? 'הקוד מועתק כשלוחצים על הכפתור. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.' : 'בפתיחה בוחרים ״קיבלתי קוד״.') + '</span></li>
+      <li><b>מדביקים את הקוד</b><span>מעתיקים את הקוד שלמעלה. בפתיחה בוחרים ״קיבלתי קוד״ ואז ״הדבקת קוד״.</span></li>
     </ol>
   </div>
   <div class="stores" id="stores"></div>
@@ -127,10 +126,8 @@
 <script>
 // The code arrives in the link (shneinu.com/join?c=ABC123). With the app
 // installed, phones open the app straight from the link; this page is for
-// everyone else. During the pilot anyone can download: TestFlight on iPhone;
-// on Android the testers' Google Group, then Play's test. After launch,
-// STORES gives the store buttons instead; with one store so far, only that
-// phone's tab changes.
+// everyone else. iPhone downloads from the App Store; Android joins the
+// testers' Google Group, then Play's test, until STORES.android has a link.
 const STORES = { ios: 'https://apps.apple.com/il/app/id6822863523', android: '' };
 const $ = (id) => document.getElementById(id);
 
